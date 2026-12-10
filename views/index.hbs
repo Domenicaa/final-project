@@ -1,0 +1,11 @@
+<h1>{{title}}</h1>
+<ul>
+    {{#each entries}}
+        <li>
+            <h2>{{this.restaurantName}}</h2>
+            <p>Location: {{this.location}}</p>
+            <p>Cuisine: {{this.cuisine}}</p>
+            <p>Rating: {{this.rating}}/5</p>
+        </li>
+    {{/each}}
+</ul>
