@@ -6,7 +6,7 @@ const Entry = require('../models/Entry');
 router.get('/', async function (req, res, next) {
   try {
     const data = await Entry.find();
-    res.render('index', { title: 'RATE A RESTAURANT', entries: data });
+    res.render('index', { title: 'WORTH THE BITE', entries: data });
   } catch (error) {
     console.log(error);
     return res.status(500).send('Could not load restaurant reviews.');
