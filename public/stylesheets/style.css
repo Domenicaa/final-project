@@ -346,3 +346,26 @@ body {
     grid-column: 1 / -1;
   }
 }
+
+.restaurant-card .card-rating::before {
+    letter-spacing: 0.2em;
+}
+
+.restaurant-card .card-rating[data-rating="1"]::before { content: "★"; }
+.restaurant-card .card-rating[data-rating="2"]::before { content: "★★"; }
+.restaurant-card .card-rating[data-rating="3"]::before { content: "★★★"; }
+.restaurant-card .card-rating[data-rating="4"]::before { content: "★★★★"; }
+.restaurant-card .card-rating[data-rating="5"]::before { content: "★★★★★"; }
+
+/* hover on cards */
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .restaurant-card {
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .restaurant-card:hover {
+        transform: scale(1.025);
+        box-shadow: 0 6px 16px rgba(224, 128, 84, 0.12);
+    }
+}

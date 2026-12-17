@@ -25,6 +25,10 @@ Tutorials:
 
 Splash Window
 https://www.youtube.com/watch?v=MOlaldp1Fv4
+star rating
+https://www.youtube.com/watch?v=lW8-w66v9CQ 
+search bar 
+https://www.youtube.com/watch?v=f6ocDCkCmhM
 
 ## Future Enhancements
 

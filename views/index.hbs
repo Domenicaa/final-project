@@ -18,41 +18,38 @@
         <button type="button" id="open-rating">Rate a Restaurant</button>
     </header>
 
-    {{!-- Barra para buscar y filtrar las reseñas del archivo. --}}
-<section class="browse-bar" aria-label="Browse restaurants">
-    <div>
-        <label for="restaurant-search">Search</label>
-        <input
-            type="search"
-            id="restaurant-search"
-            placeholder="Restaurant or dish"
-        >
-    </div>
+    {{!-- Barra para buscar y filtrar las reseñas. --}}
+    <section class="browse-bar" aria-label="Browse restaurants">
+        <div>
+            <label for="restaurant-search">Search</label>
+            <input type="search" id="restaurant-search" placeholder="Search">
+        </div>
 
-    <div>
-        <label for="filter-cuisine">Cuisine</label>
-        <select id="filter-cuisine">
-            <option value="">All cuisines</option>
-        </select>
-    </div>
+        <div>
+            <label for="filter-cuisine">Cuisine</label>
+            <select id="filter-cuisine">
+                <option value="">All cuisines</option>
+            </select>
+        </div>
 
-    <div>
-        <label for="filter-location">Location</label>
-        <select id="filter-location">
-            <option value="">All locations</option>
-        </select>
-    </div>
-</section>
+        <div>
+            <label for="filter-location">Location</label>
+            <select id="filter-location">
+                <option value="">All locations</option>
+            </select>
+        </div>
+    </section>
 
-<p id="no-filter-results" role="status" hidden>
-    No restaurants match your search.
-</p>
+    <p id="no-filter-results" role="status" hidden>
+        No restaurants match your search.
+    </p>
 
     {{!-- Express pasa las reseñas de MongoDB como entries. --}}
     <ul class="restaurant-grid">
         {{#each entries}}
-        {{!-- Cada reseña se muestra como una tarjeta. --}}
-        <li class="restaurant-card">
+        {{!-- script.js usa los atributos data- para buscar y filtrar. --}}
+        <li class="restaurant-card" data-name="{{this.restaurantName}}" data-dish="{{this.dish}}"
+            data-cuisine="{{this.cuisine}}" data-location="{{this.location}}">
             <h2>{{this.restaurantName}}</h2>
             <p>{{this.location}} · {{this.cuisine}}</p>
 
@@ -61,7 +58,8 @@
             <p><strong>Recommended dish:</strong> {{this.dish}}</p>
             {{/if}}
 
-            <p class="card-rating">★ {{this.rating}}/5</p>
+            <p class="card-rating" data-rating="{{this.rating}}" role="img" aria-label="{{this.rating}} out of 5 stars">
+            </p>
         </li>
         {{/each}}
     </ul>
@@ -102,11 +100,7 @@
                 <option>Staten Island</option>
             </select>
 
-            {{!-- Campo opcional. El servidor lo recibe con el nombre dish. --}}
-            <label for="recommended-dish">Recommended dish</label>
-            <input id="recommended-dish" name="dish" type="text" maxlength="100">
-
-            {{!-- Las cinco opciones comparten name="rating" para elegir una sola. --}}
+            {{!-- Las estrellas comparten name="rating" para elegir una sola. --}}
             <fieldset class="rating-stars">
                 <legend>Rating</legend>
 
