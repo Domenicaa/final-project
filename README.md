@@ -21,8 +21,10 @@ https://final-project-th7i.onrender.com
 
 ## Credits
 
-- List any third-party assets used in the project (e.g., sound effects, images, fonts) and provide proper attribution.
-- Acknowledge any resources, tutorials, or references you used to help complete the project.
+Tutorials:
+
+Splash Window
+https://www.youtube.com/watch?v=MOlaldp1Fv4
 
 ## Future Enhancements
 

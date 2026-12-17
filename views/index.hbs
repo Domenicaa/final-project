@@ -1,11 +1,138 @@
-<h1>{{title}}</h1>
-<ul>
-    {{#each entries}}
-        <li>
+{{!-- Pantalla de bienvenida. El botón la cierra desde script.js. --}}
+<div class="splash">
+    <p class="fade-in">
+        Discover restaurants people love, see what they recommend,
+        and share your favorite spots!
+    </p>
+    <button type="button" id="close-splash">Explore restaurants</button>
+</div>
+
+<main class="archive">
+    {{!-- Título de la página y botón que abre el formulario. --}}
+    <header class="archive-header">
+        <h1 class="archive-title">
+            <span>WORTH</span>
+            <span>THE BITE</span>
+        </h1>
+
+        <button type="button" id="open-rating">Rate a Restaurant</button>
+    </header>
+
+    {{!-- Barra para buscar y filtrar las reseñas del archivo. --}}
+<section class="browse-bar" aria-label="Browse restaurants">
+    <div>
+        <label for="restaurant-search">Search</label>
+        <input
+            type="search"
+            id="restaurant-search"
+            placeholder="Restaurant or dish"
+        >
+    </div>
+
+    <div>
+        <label for="filter-cuisine">Cuisine</label>
+        <select id="filter-cuisine">
+            <option value="">All cuisines</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="filter-location">Location</label>
+        <select id="filter-location">
+            <option value="">All locations</option>
+        </select>
+    </div>
+</section>
+
+<p id="no-filter-results" role="status" hidden>
+    No restaurants match your search.
+</p>
+
+    {{!-- Express pasa las reseñas de MongoDB como entries. --}}
+    <ul class="restaurant-grid">
+        {{#each entries}}
+        {{!-- Cada reseña se muestra como una tarjeta. --}}
+        <li class="restaurant-card">
             <h2>{{this.restaurantName}}</h2>
-            <p>Location: {{this.location}}</p>
-            <p>Cuisine: {{this.cuisine}}</p>
-            <p>Rating: {{this.rating}}/5</p>
+            <p>{{this.location}} · {{this.cuisine}}</p>
+
+            {{!-- Muestra el plato recomendado si la reseña tiene uno guardado. --}}
+            {{#if this.dish}}
+            <p><strong>Recommended dish:</strong> {{this.dish}}</p>
+            {{/if}}
+
+            <p class="card-rating">★ {{this.rating}}/5</p>
         </li>
-    {{/each}}
-</ul>
+        {{/each}}
+    </ul>
+
+    {{!-- El diálogo se abre al pulsar Rate a Restaurant. --}}
+    <dialog id="rating-dialog" aria-labelledby="rating-title">
+        <button type="button" id="close-rating" aria-label="Close rating form">x</button>
+
+        {{!-- Submit envía los campos a la ruta POST /entries. --}}
+        <form class="restaurant-form" action="/entries" method="post">
+            <h2 id="rating-title">Rate a<br>Restaurant</h2>
+
+            <label for="restaurant-name">Restaurant name</label>
+            <input id="restaurant-name" name="restaurantName" required>
+
+            <label for="cuisine">Cuisine</label>
+            <select id="cuisine" name="cuisine" required>
+                <option value="">Choose a cuisine</option>
+                <option>Ecuadorian</option>
+                <option>Italian</option>
+                <option>Mexican</option>
+                <option value="Other">Other</option>
+            </select>
+
+            {{!-- script.js muestra este campo al elegir Other. --}}
+            <div id="other-cuisine-field" hidden>
+                <label for="other-cuisine">Specify</label>
+                <input id="other-cuisine" name="otherCuisine" type="text">
+            </div>
+
+            <label for="location">Location</label>
+            <select id="location" name="location" required>
+                <option value="">Choose a borough</option>
+                <option>Bronx</option>
+                <option>Brooklyn</option>
+                <option>Manhattan</option>
+                <option>Queens</option>
+                <option>Staten Island</option>
+            </select>
+
+            {{!-- Campo opcional. El servidor lo recibe con el nombre dish. --}}
+            <label for="recommended-dish">Recommended dish</label>
+            <input id="recommended-dish" name="dish" type="text" maxlength="100">
+
+            {{!-- Las cinco opciones comparten name="rating" para elegir una sola. --}}
+            <fieldset class="rating-stars">
+                <legend>Rating</legend>
+
+                <label>
+                    <input type="radio" name="rating" value="1" aria-label="1 star" required>
+                    <span aria-hidden="true">★</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="2" aria-label="2 stars">
+                    <span aria-hidden="true">★</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="3" aria-label="3 stars">
+                    <span aria-hidden="true">★</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="4" aria-label="4 stars">
+                    <span aria-hidden="true">★</span>
+                </label>
+                <label>
+                    <input type="radio" name="rating" value="5" aria-label="5 stars">
+                    <span aria-hidden="true">★</span>
+                </label>
+            </fieldset>
+
+            <button type="submit" class="submit-rating">Submit</button>
+        </form>
+    </dialog>
+</main>
