@@ -251,12 +251,17 @@ body {
   min-height: 44px;
   padding: 0.75rem 1.4rem;
   border: 0;
-  border-radius: 999px;
+  border-radius: 50%;
   background: #a93612;
   color: white;
   font: inherit;
-  font-weight: bold;
+  font-weight: 500;
+  font-size: 1.25rem;
   cursor: pointer;
+  font-family: "Kalam", cursive;
+  width: 8rem;
+  height: 8rem;
+
 }
 
 #open-rating:hover {
@@ -281,6 +286,7 @@ body {
   border-radius: 1rem;
   background: #fffdf9;
   overflow-wrap: anywhere;
+  font-family: "DM Sans", sans-serif;
 }
 
 .restaurant-card h2 {
