@@ -56,6 +56,7 @@ a {
   font-size: clamp(1.1rem, 3vw, 1.75rem);
   line-height: 1.5;
   color: #fff7ed;
+  font-family: "Encode Sans Expanded", sans-serif;
 }
 
 #close-splash {
@@ -64,6 +65,7 @@ a {
   border-radius: 999px;
   background-color: #fff7ed;
   color: #8f2c0d;
+  font-family: "Encode Sans Expanded", sans-serif;
   font-size: 1rem;
   font-weight: bold;
   cursor: pointer;
@@ -223,16 +225,26 @@ body {
 .archive-title {
   margin: 0;
   font-size: clamp(2rem, 8vw, 6rem);
-  font-weight: 900;
+  font-weight: 500;
   line-height: 0.9;
+  font-family: "Roboto Slab", serif;
 }
 
 .archive-title span {
   display: block;
 }
 
-.archive-title span + span {
-  margin-left: 0.65em;
+.archive-title .archive-title-bottom {
+    display: flex;
+    align-items: center;
+    gap: 0.14em;
+    white-space: nowrap;
+}
+
+.archive-title .header-graphic {
+    width: 2em;
+    height: auto;
+    flex-shrink: 0;
 }
 
 #open-rating {

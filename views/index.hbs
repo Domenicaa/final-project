@@ -1,10 +1,9 @@
 {{!-- Pantalla de bienvenida. El botón la cierra desde script.js. --}}
 <div class="splash">
     <p class="fade-in">
-        Discover restaurants people love, see what they recommend,
-        and share your favorite spots!
+        Discover restaurants people love and share your favorite spots!
     </p>
-    <button type="button" id="close-splash">Explore restaurants</button>
+    <button type="button" id="close-splash">Explore</button>
 </div>
 
 <main class="archive">
@@ -12,7 +11,10 @@
     <header class="archive-header">
         <h1 class="archive-title">
             <span>WORTH</span>
-            <span>THE BITE</span>
+            <span class="archive-title-bottom">
+                <img src="/images/burger.svg" alt="" class="header-graphic">
+                THE BITE
+            </span>
         </h1>
 
         <button type="button" id="open-rating">Rate a Restaurant</button>
@@ -48,16 +50,12 @@
     <ul class="restaurant-grid">
         {{#each entries}}
         {{!-- script.js usa los atributos data- para buscar y filtrar. --}}
-        <li class="restaurant-card" data-name="{{this.restaurantName}}" data-dish="{{this.dish}}"
-            data-cuisine="{{this.cuisine}}" data-location="{{this.location}}">
+        <li class="restaurant-card" data-name="{{this.restaurantName}}" data-cuisine="{{this.cuisine}}"
+            data-location="{{this.location}}">
             <h2>{{this.restaurantName}}</h2>
             <p>{{this.location}} · {{this.cuisine}}</p>
 
-            {{!-- Muestra el plato recomendado si la reseña tiene uno guardado. --}}
-            {{#if this.dish}}
-            <p><strong>Recommended dish:</strong> {{this.dish}}</p>
-            {{/if}}
-
+            {{!-- CSS muestra las estrellas según el valor de data-rating. --}}
             <p class="card-rating" data-rating="{{this.rating}}" role="img" aria-label="{{this.rating}} out of 5 stars">
             </p>
         </li>
