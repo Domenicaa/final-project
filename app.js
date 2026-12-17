@@ -40,12 +40,20 @@ app.use(function (req, res, next) {
 
 // error handler
 app.use(function (err, req, res, next) {
-  // set locals, only providing error in development
   res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
-  res.status(err.status || 500);
+  if (req.app.get('env') === 'development') {
+    res.locals.error = err;
+  } else {
+    res.locals.error = {};
+  }
+
+  let statusCode = 500;
+  if (err.status) {
+    statusCode = err.status;
+  }
+
+  res.status(statusCode);
   res.render('error');
 });
 

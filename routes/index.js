@@ -2,8 +2,8 @@ var express = require('express');
 var router = express.Router();
 const Entry = require('../models/Entry');
 
-/* GET home page. */
-router.get('/', async function(req, res, next) {
+// get home page
+router.get('/', async function (req, res, next) {
   try {
     const data = await Entry.find();
     res.render('index', { title: 'RATE A RESTAURANT', entries: data });
@@ -23,52 +23,74 @@ router.get('/entries', async (req, res) => {
   }
 });
 
-router.post('/entries', async (req, res) => {
-  const { restaurantName, location, cuisine, otherCuisine, rating } = req.body ?? {};
-  const selectedCuisine = cuisine === 'Other' ? otherCuisine : cuisine;
+// POST /entries
+
+router.post('/entries', function (req, res) {
+  const form = req.body || {};
+
+  let cuisine = form.cuisine;
+  if (cuisine === 'Other') {
+    cuisine = form.otherCuisine;
+  }
 
   if (
-    typeof restaurantName !== 'string' || !restaurantName.trim() ||
-    typeof location !== 'string' || !location.trim() ||
-    typeof selectedCuisine !== 'string' || !selectedCuisine.trim()
+    typeof form.restaurantName !== 'string' ||
+    typeof form.location !== 'string' ||
+    typeof cuisine !== 'string'
   ) {
     return res.status(400).json({
       error: 'Enter a restaurant name, a location, and a cuisine.'
     });
   }
 
-  const stars = typeof rating === 'string' ? Number(rating) : rating;
+  const restaurantName = form.restaurantName.trim();
+  const location = form.location.trim();
+  cuisine = cuisine.trim();
 
-  if (!Number.isInteger(stars) || stars < 1 || stars > 5) {
+  if (!restaurantName || !location || !cuisine) {
+    return res.status(400).json({
+      error: 'Enter a restaurant name, a location, and a cuisine.'
+    });
+  }
+
+  let rating = form.rating;
+  if (typeof rating === 'string') {
+    rating = Number(rating);
+  }
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
     return res.status(400).json({
       error: 'Rating must be a whole number from 1 to 5.'
     });
   }
 
-  try {
-    const entry = await Entry.create({
-      restaurantName: restaurantName.trim(),
-      location: location.trim(),
-      cuisine: selectedCuisine.trim(),
-      rating: stars
-    });
+  // Save the review to MongoDB.
+  Entry.create({
+    restaurantName: restaurantName,
+    location: location,
+    cuisine: cuisine,
+    rating: rating
+  })
+    .then(function (entry) {
+      if (req.is('application/x-www-form-urlencoded')) {
+        return res.redirect(303, '/');
+      }
 
-    if (req.is('application/x-www-form-urlencoded')) {
-      return res.redirect(303, '/');
-    }
+      return res.status(201).json(entry);
+    })
+    .catch(function (error) {
+      if (error.name === 'ValidationError') {
+        return res.status(400).json({
+          error: 'The review did not pass validation.',
+          fields: Object.keys(error.errors)
+        });
+      }
 
-    return res.status(201).json(entry);
-  } catch (error) {
-    if (error.name === 'ValidationError') {
-      return res.status(400).json({
-        error: 'The review did not pass validation.',
-        fields: Object.keys(error.errors)
+      console.error(error);
+      return res.status(500).json({
+        error: 'Could not save the restaurant review.'
       });
-    }
-
-    console.error('Could not save entry:', error);
-    return res.status(500).json({ error: 'Could not save the restaurant review.' });
-  }
+    });
 });
 
 module.exports = router;

@@ -6,18 +6,18 @@ https://final-project-th7i.onrender.com
 
 ## Project Overview
 
-- Briefly describe the project and its purpose.
+- the idea of this project was to have a site were you can easily find restaurands in their area  
 
 ## Endpoints
 
-- List all the endpoints of the API in this project with a brief description of what each endpoint does.
+- Get/entries
+- Post entries
 
 ## Technologies Used
 
 - List the technologies and tools used in the project:
     - **Languages**: HTML, CSS, JavaScript
-    - **Libraries**: (e.g., GSAP for animations)
-    - **Other**: Figma for design, Adobe Illustrator for illustrations, OpenAI for A.I. generated assets, etc.
+    - **Other**: Figma for design, Adobe Illustrator for illustrations, Chatgpt to refine CSS and search bar debbuging. 
 
 ## Credits
 
@@ -32,4 +32,6 @@ https://www.youtube.com/watch?v=f6ocDCkCmhM
 
 ## Future Enhancements
 
-- List any features you would’ve liked to add if given more time
+- I'd add addresses for each restaurant and made a link to google maps for each one.
+- The option to add a picture of the food.
+- An entry for usesrs to write their favorite dish from the place.

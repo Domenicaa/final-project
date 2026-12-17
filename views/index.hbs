@@ -1,4 +1,4 @@
-{{!-- Pantalla de bienvenida. El botón la cierra desde script.js. --}}
+{{!-- splash window --}}
 <div class="splash">
     <p class="fade-in">
         Discover restaurants people love and share your favorite spots!
@@ -7,7 +7,6 @@
 </div>
 
 <main class="archive">
-    {{!-- Título de la página y botón que abre el formulario. --}}
     <header class="archive-header">
         <h1 class="archive-title">
             <span>WORTH</span>
@@ -20,7 +19,7 @@
         <button type="button" id="open-rating">Rate a Restaurant</button>
     </header>
 
-    {{!-- Barra para buscar y filtrar las reseñas. --}}
+    {{!-- browse bar/filters --}}
     <section class="browse-bar" aria-label="Browse restaurants">
         <div>
             <label for="restaurant-search">Search</label>
@@ -46,27 +45,23 @@
         No restaurants match your search.
     </p>
 
-    {{!-- Express pasa las reseñas de MongoDB como entries. --}}
+    {{!-- MongoDB entries --}}
     <ul class="restaurant-grid">
         {{#each entries}}
-        {{!-- script.js usa los atributos data- para buscar y filtrar. --}}
         <li class="restaurant-card" data-name="{{this.restaurantName}}" data-cuisine="{{this.cuisine}}"
             data-location="{{this.location}}">
             <h2>{{this.restaurantName}}</h2>
             <p>{{this.location}} · {{this.cuisine}}</p>
 
-            {{!-- CSS muestra las estrellas según el valor de data-rating. --}}
             <p class="card-rating" data-rating="{{this.rating}}" role="img" aria-label="{{this.rating}} out of 5 stars">
             </p>
         </li>
         {{/each}}
     </ul>
 
-    {{!-- El diálogo se abre al pulsar Rate a Restaurant. --}}
     <dialog id="rating-dialog" aria-labelledby="rating-title">
         <button type="button" id="close-rating" aria-label="Close rating form">x</button>
 
-        {{!-- Submit envía los campos a la ruta POST /entries. --}}
         <form class="restaurant-form" action="/entries" method="post">
             <h2 id="rating-title">Rate a<br>Restaurant</h2>
 
@@ -82,7 +77,6 @@
                 <option value="Other">Other</option>
             </select>
 
-            {{!-- script.js muestra este campo al elegir Other. --}}
             <div id="other-cuisine-field" hidden>
                 <label for="other-cuisine">Specify</label>
                 <input id="other-cuisine" name="otherCuisine" type="text">
@@ -98,7 +92,6 @@
                 <option>Staten Island</option>
             </select>
 
-            {{!-- Las estrellas comparten name="rating" para elegir una sola. --}}
             <fieldset class="rating-stars">
                 <legend>Rating</legend>
 
